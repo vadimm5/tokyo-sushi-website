@@ -5,6 +5,6 @@ built with Muse. Same menu data — all 211 products, names, and prices —
 with a new design, separated pages (Home, Menu, categories, Delivery, About),
 Romanian/Russian language switch, and dark/light mode.
 
-`index.html` is the whole site in one self-contained file.
+`index.html` plus the image files under `assets/` (lazy-loaded, cached between visits).
 
 Demo only: checkout is not connected to real ordering.
