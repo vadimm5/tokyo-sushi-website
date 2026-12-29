@@ -10,6 +10,7 @@
 <meta name="description" id="metaDesc" content="Sushi cu livrare în Chișinău. 211 produse: rulouri, seturi, poke bowl, wok, pizza. Deschis zilnic 11:00–00:00. Telefon 076 000 220.">
 <script>try{localStorage.removeItem('ts-lang');localStorage.removeItem('ts-lang-manual')}catch(e){}
 try{var _t=localStorage.getItem('ts-theme');if(_t)document.documentElement.dataset.theme=_t;else if(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.theme='light'}catch(e){}
+try{var _w=window.innerWidth||1024,_il=document.documentElement.dataset.theme==='light',_hp=document.createElement('link');_hp.rel='preload';_hp.as='image';_hp.href=_il?(_w<=720?'assets/hero-bg-light-sat-800.svg':'assets/hero-bg-light-sat-1280.svg'):(_w<=720?'assets/hero-bg-800.svg':'assets/hero-bg-1280.svg');document.head.appendChild(_hp)}catch(e){}
 try{var _nl=(((navigator.languages&&navigator.languages.length?navigator.languages[0]:'')||navigator.language||'')+'').toLowerCase();document.documentElement.lang=_nl.indexOf('ro')===0?'ro':_nl.indexOf('ru')===0?'ru':'en'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500..700;1,500..600&family=Manrope:wght@400..800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -64,7 +65,17 @@ nav.main{display:flex;gap:20px;margin-left:auto;font-size:14px;font-weight:700;c
 .marquee{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0;white-space:nowrap;margin-top:22px}
 .marquee div{display:inline-block;font-family:"TSNums","Cormorant Garamond","Cormorant Fallback",Georgia,serif;font-size:24px;color:var(--gold2)}
 .marquee span{margin:0 22px}.marquee i{color:var(--red);font-style:normal}
+[data-theme=light] .marquee{background:#171310;border-bottom-color:rgba(240,212,138,.28)}
+[data-theme=light] .marquee div{color:#f0d48a}
+[data-theme=light] .marquee i{color:#e8382a}
 .marquee.paused div{animation-play-state:paused!important}
+/* the marquee scrolls on EVERY device (user, on his phone: "the line is
+   not moving, it sits static"). It used to be enabled only inside a
+   hover+fine-pointer+desktop media query, and the phone kill-switch
+   below would have vetoed it anyway. Transform-only, and the
+   IntersectionObserver further down pauses it whenever it is
+   off-screen, so it never competes with scrolling. */
+.marquee div{will-change:transform;animation:mq 34s linear infinite}
 @keyframes mq{to{transform:translateX(-50%)}}
 section{padding:clamp(48px,7vw,88px) clamp(14px,4.5vw,56px);max-width:1440px;margin:0 auto}
 .sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
@@ -72,6 +83,13 @@ section{padding:clamp(48px,7vw,88px) clamp(14px,4.5vw,56px);max-width:1440px;mar
 .sec-head h2 em{color:var(--gold2)}
 .sec-head p{color:var(--mut);max-width:460px;line-height:1.6;margin:0}
 .more-link{font-weight:800;color:var(--gold2);text-decoration:none;padding:12px 4px;display:inline-block}
+/* Instagram head: the @tokyosushi.md link shares the heading row at EVERY
+   width (user: on desktop it sat nicely on the row, on mobile it dropped
+   to its own row and looked weird) */
+#igSec .sec-head{flex-wrap:nowrap;align-items:center}
+#igSec .sec-head>div{min-width:0}
+#igSec .sec-head .more-link{white-space:nowrap;flex:none}
+@media(max-width:720px){#igSec .sec-head h2{font-size:29px}#igSec .sec-head .more-link{font-size:13.5px;padding:10px 2px}}
 .reveal{opacity:1;transform:none}
 .reveal.in{opacity:1;transform:none}
 /* tiles */
@@ -169,6 +187,26 @@ footer a{color:var(--gold2);padding:7px 0;display:inline-block}
 .checkout{width:100%;margin-top:14px;background:linear-gradient(135deg,#e8362a,#b91c1c);color:#fff;border:0;border-radius:999px;padding:16px;font-weight:800;font-size:16px;min-height:54px}
 .callbtn{display:block;text-align:center;margin-top:10px;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:14px;font-weight:800;text-decoration:none}
 .demonote{font-size:12.5px;color:var(--faint);text-align:center;margin:10px 0 0;line-height:1.5}
+/* small phones: compact basket chrome so the fixed bottom block stops eating
+   half the drawer — tighter header, items and totals; the scrollable items +
+   suggestions area gets most of the height. Tablet/desktop keep the roomier
+   layout above. */
+@media (max-width:480px){
+ .drawer header{padding:10px 16px}
+ .drawer h2{font-size:24px}
+ .drawer .x{width:38px;height:38px}
+ .cartitems{padding:10px 14px;gap:10px}
+ .citem{padding:9px}
+ .citem img{width:56px;height:56px}
+ .cartfoot{padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .cartfoot>div:first-child{font-size:12.5px!important;line-height:1.35}
+ .cartfoot .progress{height:6px;margin:5px 0 8px}
+ .cartfoot .tline{font-size:13px;margin:2px 0}
+ .cartfoot .tline.total{font-size:16.5px;margin-top:5px}
+ .cartfoot .checkout{margin-top:9px;padding:11px;min-height:44px;font-size:15px}
+ .cartfoot .callbtn{margin-top:8px;padding:9px;font-size:14px}
+ .cartfoot .demonote{font-size:11px;margin-top:7px;line-height:1.35}
+}
 /* empty cart: suggestions + recently removed (fills the drawer instead of blank space) */
 .cart-empty-head{text-align:center;padding:24px 16px 18px;background:var(--card);border:1px solid var(--line);border-radius:20px}
 .cart-empty-head .eh-ic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;border:1px solid var(--gold);background:var(--card2);display:grid;place-items:center;font-size:26px;line-height:1}
@@ -197,11 +235,17 @@ footer a{color:var(--gold2);padding:7px 0;display:inline-block}
 .mbox h2{font-family:"TSNums","Cormorant Garamond","Cormorant Fallback",Georgia,serif;font-size:38px;line-height:1.05;margin:8px 0 12px}
 .mbox .ds{color:var(--mut);line-height:1.7;font-size:15px;white-space:pre-line}
 .mbox .x{position:absolute;top:13px;right:13px;z-index:2}
+/* scroll lock + overscroll containment: while an overlay (product modal,
+   basket drawer, map sheet) is open, a drag inside it scrolls only its own
+   content; the page behind stays frozen and gestures never chain to it.
+   body.locked is position:fixed (JS sets top:-scrollY and restores the
+   scroll position on unlock) because overflow:hidden alone does not stop
+   touch scrolling of the background on mobile Safari/Chrome. */
+body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscroll-behavior:none}
+.modal,.drawer,.mapsheet{overscroll-behavior:contain}
+.mbox,.cartitems{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .mprice{font-size:28px;font-weight:800;margin:18px 0}.mprice s{font-size:17px;color:var(--faint);margin-right:10px}
 .mrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.toast{visibility:hidden;opacity:0;pointer-events:none;position:fixed;z-index:120;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--panel);border:1px solid var(--gold);color:var(--txt);padding:10px 12px 10px 20px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow);max-width:94vw;display:flex;gap:12px;align-items:center}
-.toast.on{transform:translate(-50%,0);visibility:visible;opacity:1;pointer-events:auto}
-.toast button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:0 16px;min-height:40px;font-weight:800;white-space:nowrap}
 /* mobile tab bar + cart bar */
 .tabbar{display:none}
 .cartbar{display:none}
@@ -236,11 +280,10 @@ footer a{color:var(--gold2);padding:7px 0;display:inline-block}
  .cartbar .info{flex:1;font-size:13px;line-height:1.4}.cartbar .info b{font-size:16px}
  .cartbar .progress{margin:6px 0 0}
  .cartbar button{background:var(--red);color:#fff;border:0;border-radius:999px;padding:0 18px;min-height:46px;font-weight:800}
- .toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media(max-width:400px){.logo{font-size:12px;letter-spacing:.16em}.langsw button{padding:0 9px}.stats{gap:16px 10px}}
 @media(min-width:721px) and (max-height:520px){.hero{min-height:0;padding:36px clamp(16px,5vw,64px) 44px}.stats{margin-top:26px}}
-@media(hover:hover) and (pointer:fine) and (min-width:721px){.marquee div{will-change:transform;animation:mq 34s linear infinite}.btn:hover{transform:translateY(-2px)}.tile img,.card .ph img,.promo img{transition:transform .6s ease}.tile:hover img,.card:hover .ph img,.promo:hover img{transform:scale(1.06)}.card{transition:transform .3s}.card:hover{transform:translateY(-4px);border-color:var(--gold)}}
+@media(hover:hover) and (pointer:fine) and (min-width:721px){.btn:hover{transform:translateY(-2px)}.tile img,.card .ph img,.promo img{transition:transform .6s ease}.tile:hover img,.card:hover .ph img,.promo:hover img{transform:scale(1.06)}.card{transition:transform .3s}.card:hover{transform:translateY(-4px);border-color:var(--gold)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* phone scroll performance: flat, static, solid — no per-frame paint */
@@ -254,7 +297,7 @@ footer a{color:var(--gold2);padding:7px 0;display:inline-block}
  header.top,.tabbar{background:var(--bg)}
  .hero-bg{transform:none}
  .hero-ov{background:linear-gradient(180deg,rgba(8,6,5,.82),rgba(8,6,5,.55) 55%,rgba(8,6,5,.9))}
- .cartbar,.toast,.mbox,.split .imgwrap,.btn-red{box-shadow:none}
+ .cartbar,.mbox,.split .imgwrap,.btn-red{box-shadow:none}
  .btn-red,.add,.checkout{background:var(--red)}
  .progress i{background:var(--gold)}
  .card .ph:after{display:none}
@@ -262,7 +305,6 @@ footer a{color:var(--gold2);padding:7px 0;display:inline-block}
  .stats{background:rgba(8,6,5,.85)}
  .add:active{transform:none}
  .drawer.on{animation:none}
- .toast{transform:translate(-50%,0)}
 }
 
 /* v2: original label + pretty bottom bar (solid, no blur/animation) */
@@ -332,7 +374,13 @@ header.top .hbtns{margin-left:auto}
  
  
  .stats div b.hours-b{font-size:22px}
- .infobar{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;padding:16px 14px}.infobar i{display:none}.infobar span{white-space:normal}.infobar b{display:block;font-size:16.5px;margin-top:2px}
+ /* infobar on phones: one centred line per fact, label + value INLINE.
+   The old 2-column grid put the value on its own block line, so the RU
+   free-delivery line wrapped ("БЕСПЛАТНО от 550" / "MDL") and crowded
+   the hours cell; the user wants "FREE delivery from 550 MDL" on ONE
+   row. Every span is nowrap and each full line is ~200px at 15.5px —
+   fits with room to spare at 320px wide and up. */
+.infobar{display:grid;grid-template-columns:1fr;gap:7px;padding:14px}.infobar i{display:none}.infobar span{white-space:nowrap}.infobar b{display:inline;font-size:15.5px;margin-left:5px}
  /* re-enable ONLY the hero showcase glide after the phone animation kill-switch */
  
  
@@ -463,15 +511,24 @@ body>footer{flex:none;margin-top:auto}
    embed (embeds break, need login walls and slow the page). Photos are the
    site's existing food photos, lazy-loaded 400px versions. */
 /* Instagram carousel (local only): the 6 post cards used to stack in a tall
-   grid and eat the page; now one compact swipeable row reusing the hero
-   showcase pattern — transform glide only, arrows + dots, finger-follow
-   drag, keyboard. 1 card + peek on phone, 2 + peek on tablet, 3 + peek
-   on desktop. No auto-advance: secondary content stays calm. */
-.ig-car{position:relative;touch-action:pan-y}
-.ig-view{overflow:hidden;border-radius:20px}
-.ig-track{display:flex;gap:16px;transition:transform .6s cubic-bezier(.22,.61,.21,1);will-change:transform}
-.ig-car.dragging .ig-track{transition:none!important}
-.ig-track .ig-card{flex:0 0 calc((100% - 32px)/3 - 18px)}
+   grid and eat the page; now one compact swipeable row. 1 card + peek on
+   phone, 2 + peek on tablet, 3 + peek on desktop. No auto-advance:
+   secondary content stays calm. */
+/* SMOOTHEST-PASS 2026-12-29 (user, twice: swiping was "very glitchy, buggy,
+   moving very bad — make it the smoothest thing"): the strip is a NATIVE
+   horizontal scroller — the browser compositor owns the swipe (momentum +
+   snap), there is deliberately NO custom drag/pointer JS on it to fight the
+   scroll, and the only JS is rAF-throttled dot/arrow sync off scrollLeft.
+   touch-action hands the gesture straight to the browser with no tap/drag
+   negotiation delay; scroll-snap-stop:always makes a fast fling settle on
+   the very next card instead of skipping past and snapping back (the main
+   "glitchy" feel); images can't be ghost-dragged or selected mid-swipe. */
+.ig-car{position:relative}
+.ig-view{overflow-x:auto;overflow-y:hidden;border-radius:20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+.ig-view::-webkit-scrollbar{display:none}
+.ig-track{display:flex;gap:16px}
+.ig-track .ig-card{flex:0 0 calc((100% - 32px)/3 - 18px);scroll-snap-align:start;scroll-snap-stop:always}
+.ig-photo img{-webkit-user-drag:none}
 .ig-arrow{position:absolute;top:38%;z-index:4;width:42px;height:42px;min-height:42px;transform:translateY(-50%);border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 .ig-arrow svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ig-arrow.off{display:none}
@@ -480,7 +537,7 @@ body>footer{flex:none;margin-top:auto}
 .ig-dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;position:relative}
 .ig-dots button:after{content:"";position:absolute;left:50%;top:50%;width:20px;height:8px;border-radius:999px;background:var(--mut);opacity:.45;transform:translate(-50%,-50%) scaleX(.4);transition:transform .3s ease,opacity .3s ease}
 .ig-dots button.on:after{transform:translate(-50%,-50%) scaleX(1);background:var(--gold2);opacity:1}
-@media(prefers-reduced-motion:reduce){.ig-track{transition:none!important}.ig-dots button:after{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.ig-dots button:after{transition:none!important}}
 .ig-card{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);color:var(--txt);text-decoration:none}
 .ig-head{display:flex;align-items:center;gap:10px;padding:10px 12px}
 .ig-ava{flex:none;width:34px;height:34px;border-radius:999px;padding:2px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
@@ -568,7 +625,6 @@ body>footer{flex:none;margin-top:auto}
 @media(max-width:720px){:root{--logo-x:25px}}
 @media(min-width:1600px){:root{--logo-x:calc((100vw - 1440px)/2 + 15px)}}
 footer{padding-left:var(--logo-x)}
-.foot-in,
 /* v2 light theme refinement (2026-12-28, local only): professional, soft,
    NOT bright — warm ivory surfaces instead of near-white #fffdf8 glare,
    deeper bronze-gold for text/links (contrast), softer warm shadows and
@@ -605,7 +661,6 @@ footer{padding-left:var(--logo-x)}
 html{background:var(--bg)}
 body>main{padding-bottom:clamp(16px,3vw,28px)}
 body>footer{width:auto;background:var(--head);border:1px solid var(--line);border-radius:26px;box-shadow:0 14px 34px rgba(0,0,0,.38);margin-left:clamp(12px,3vw,36px);margin-right:clamp(12px,3vw,36px);margin-bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:14px 16px 12px 14px}
-.foot-in,
 @media(min-width:1600px){
  body>footer{width:1440px;margin-left:auto;margin-right:auto;align-self:center}
 }
@@ -743,12 +798,17 @@ nav.main{flex:0 1 auto;min-width:0;transform:none}
 [data-theme=light] .progress i{background:#7c6218}
 [data-theme=light] .sortopt[aria-selected="true"]{background:rgba(124,98,24,.16)}
 /* red actions: deep vermilion, white text (7.25:1), soft warm shadow */
-[data-theme=light] .btn-red,[data-theme=light] .add,[data-theme=light] .checkout,[data-theme=light] .cartbtn,[data-theme=light] .toast button,[data-theme=light] .cartbar button,[data-theme=light] .step .n,[data-theme=light] .badge,[data-theme=light] .tabbar .bdg{background:linear-gradient(135deg,#b3241a,#8f1a10);color:#fff;box-shadow:0 8px 20px rgba(143,26,16,.22)}
+[data-theme=light] .btn-red,[data-theme=light] .add,[data-theme=light] .checkout,[data-theme=light] .cartbtn,[data-theme=light] .cartbar button,[data-theme=light] .step .n,[data-theme=light] .badge,[data-theme=light] .tabbar .bdg{background:linear-gradient(135deg,#b3241a,#8f1a10);color:#fff;box-shadow:0 8px 20px rgba(143,26,16,.22)}
 [data-theme=light] .cartbtn{border-color:transparent}
 [data-theme=light] .cartbtn svg{stroke:#fff6e0}
 [data-theme=light] .cartbtn i{background:#7c6218;color:#fff6e0;box-shadow:none}
 /* bars: quiet text, bronze active states, vermilion promo tab */
-[data-theme=light] .tabbar a.on,[data-theme=light] nav.main a:hover,[data-theme=light] nav.main a.on,[data-theme=light] .more-link,[data-theme=light] footer a,[data-theme=light] .foot-loc b,[data-theme=light] .loc-map,[data-theme=light] .callbtn,[data-theme=light] .citem .cp,[data-theme=light] .sug .sp,[data-theme=light] .countline b,[data-theme=light] .crumbs a,
+/* REPAIR (2026-12-29): a cleanup accident had merged a long selector list
+   (meant for a colour rule) into this background rule, so in light mode
+   .more-link, footer a, .callbtn, .countline b, .crumbs a and others all
+   got a beige box behind the text. The background pill belongs ONLY to
+   the active bottom-bar tab; the rest take their colour from the base
+   rules (var(--gold2), which is dark bronze in light mode). */
 [data-theme=light] .tabbar a.on{background:rgba(124,98,24,.14)}
 [data-theme=light] .tabbar a.promo-tab{color:var(--red)}
 [data-theme=light] .tabbar a.promo-tab.on{background:rgba(169,31,22,.12);color:var(--red)}
@@ -765,6 +825,9 @@ nav.main{flex:0 1 auto;min-width:0;transform:none}
 /* phones kill all animation for scroll performance (rule above); make one
    exception for this single container animation, same duration */
 @media(max-width:720px){.view.view-enter{animation:viewIn .3s ease-out!important}}
+/* same exception for the marquee: one small transform-only strip,
+   paused off-screen by IntersectionObserver */
+@media(max-width:720px){.marquee div{animation:mq 34s linear infinite!important}}
 /* reduced motion: no view animation at all (JS also skips the class) */
 @media(prefers-reduced-motion:reduce){.view.view-enter{animation:none!important}}
 
@@ -980,14 +1043,16 @@ nav.main a.nav-promo:hover,nav.main a.nav-promo.on{color:var(--red);text-decorat
  .showcase{grid-template-columns:1fr;gap:20px;padding:20px 16px;border-radius:22px}
  .show-copy p{margin-bottom:16px}
  .fav-card{width:100%;max-width:none;justify-self:stretch}
- .hs-chip{bottom:64px;max-width:calc(100% - 24px)}
+ /* chip + add button share the bottom row (user: the chip floated
+    across the middle of the photo with dead space under it) */
+ .hs-chip{bottom:12px;max-width:calc(100% - 178px)}
  .fav-card .hs-slide{transition:opacity .55s ease,transform .7s ease!important}
  .fav-card .hs-chip{transition:opacity .24s ease!important}
  .cartbtn{display:none}
 }
 @media(max-width:559px){.fav-card{aspect-ratio:4/3}}
 @media(max-width:400px){
- .hs-chip{font-size:12px;padding:8px 11px;max-width:calc(100% - 24px)}
+ .hs-chip{font-size:12px;padding:8px 11px;max-width:calc(100% - 156px)}
  .hs-add{padding:0 13px;font-size:12.5px;min-height:42px}
  .hs-arrow{width:38px;height:38px;min-height:38px}
  .hs-tag{font-size:10.5px;padding:6px 9px}
@@ -1087,7 +1152,7 @@ footer a{color:var(--gold2);text-decoration:none;padding:2px 0}
 <div class="view" id="view-home">
  <div class="infobar" id="infobar"></div>
 <div class="hero" id="hero">
-  <img class="hero-bg" id="heroBg" srcset="assets/hero-bg-800.svg 800w, assets/hero-bg-1280.svg 1280w" sizes="(max-width:720px) 270px,100vw" alt="" fetchpriority="high" decoding="async">
+  <img class="hero-bg" id="heroBg" data-srcset="assets/hero-bg-800.svg 800w, assets/hero-bg-1280.svg 1280w" sizes="(max-width:720px) 270px,100vw" alt="" fetchpriority="high" decoding="async">
   <div class="hero-ov"></div>
   <div class="hero-in">
    <div class="kicker" data-i18n="heroKicker">Sushi cu livrare în Chișinău</div>
@@ -1151,21 +1216,20 @@ footer a{color:var(--gold2);text-decoration:none;padding:2px 0}
  </section>
 <section id="igSec">
   <div class="sec-head reveal"><div><div class="kicker" data-i18n="igKicker">Instagram</div><h2 data-i18n-html="igTitle">De pe <em>Instagram</em></h2></div>
-</div>
+  <a class="more-link" href="https://www.instagram.com/tokyosushi.md/" target="_blank" rel="noopener">@tokyosushi.md →</a></div>
   <div class="ig-car" id="igCar">
    <div class="ig-view"><div class="ig-track" id="igTrack">
-   <a class="ig-card" href="https://www.instagram.com/p/DhF5xqlleEH/" target="_blank" rel="noopener" aria-label="tokyosushi.md — Postare Instagram: noi role în meniu (Instagram)"><span class="ig-head"><span class="ig-ava"><img src="assets/logo-original.svg" alt="" loading="lazy" width="34" height="34"></span><span class="ig-name">tokyosushi.md<small>Tokyo Sushi · Chișinău</small></span><span class="ig-kind">Postare</span></span><span class="ig-photo"><img src="assets/prod-ball-roll-400.svg" alt="Postare Instagram: noi role în meniu" loading="lazy" decoding="async" width="400" height="300"></span><span class="ig-meta"><span class="ig-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span></span><span class="ig-counts">27 ♥ <span>· 2 comentarii</span></span><span class="ig-cap"><b>tokyosushi.md</b> A venit timpul: noi role în meniu — Ball Roll, Black Tropical, Black Velvet, Kiiro și Roll Hawai.</span><span class="ig-date">18.12.2026 · Vezi pe Instagram →</span></span></a>
+   <a class="ig-card" href="https://www.instagram.com/p/DhF5xqlleEH/" target="_blank" rel="noopener" aria-label="tokyosushi.md — Postare Instagram: noi role în meniu (Instagram)"><span class="ig-head"><span class="ig-ava"><img src="assets/logo-original.svg" alt="" loading="lazy" width="34" height="34"></span><span class="ig-name">tokyosushi.md<small>Tokyo Sushi · Chișinău</small></span><span class="ig-kind" data-i18n="igPost">Postare</span></span><span class="ig-photo"><img src="assets/prod-ball-roll-400.svg" alt="Postare Instagram: noi role în meniu" loading="lazy" decoding="async" width="400" height="300"></span><span class="ig-meta"><span class="ig-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span></span><span class="ig-counts">27 ♥ <span>· 2 comentarii</span></span><span class="ig-cap"><b>tokyosushi.md</b> A venit timpul: noi role în meniu — Ball Roll, Black Tropical, Black Velvet, Kiiro și Roll Hawai.</span><span class="ig-date">18.12.2026 · Vezi pe Instagram →</span></span></a>
    <a class="ig-card" href="https://www.instagram.com/reel/DdytUYdO1U1/" target="_blank" rel="noopener" aria-label="tokyosushi.md — Reel Instagram: finisare cu sos și tobiko (Instagram)"><span class="ig-head"><span class="ig-ava"><img src="assets/logo-original.svg" alt="" loading="lazy" width="34" height="34"></span><span class="ig-name">tokyosushi.md<small>Tokyo Sushi · Chișinău</small></span><span class="ig-kind">Reel</span></span><span class="ig-photo"><img src="assets/prod-canada-400.svg" alt="Reel Instagram: finisare cu sos și tobiko" loading="lazy" decoding="async" width="400" height="300"><span class="ig-play">▶</span></span><span class="ig-meta"><span class="ig-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span></span><span class="ig-counts">17 ♥ <span>· 2 comentarii</span></span><span class="ig-cap"><b>tokyosushi.md</b> Finisarea perfectă: sos cremos și tobiko proaspăt peste role, direct din bucătăria noastră.</span><span class="ig-date">27.09.2026 · Vezi pe Instagram →</span></span></a>
    <a class="ig-card" href="https://www.instagram.com/reel/DY2POXPsaab/" target="_blank" rel="noopener" aria-label="tokyosushi.md — Reel Instagram: stick-uri cu sos cremos (Instagram)"><span class="ig-head"><span class="ig-ava"><img src="assets/logo-original.svg" alt="" loading="lazy" width="34" height="34"></span><span class="ig-name">tokyosushi.md<small>Tokyo Sushi · Chișinău</small></span><span class="ig-kind">Reel</span></span><span class="ig-photo"><img src="assets/prod-creamy-salmon-stick-400.svg" alt="Reel Instagram: stick-uri cu sos cremos" loading="lazy" decoding="async" width="400" height="300"><span class="ig-play">▶</span></span><span class="ig-meta"><span class="ig-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span></span><span class="ig-counts">30 ♥ <span>· 2 comentarii</span></span><span class="ig-cap"><b>tokyosushi.md</b> Stick-uri de sushi finisate cu sos cremos, filmate în bucătărie.</span><span class="ig-date">27.05.2026 · Vezi pe Instagram →</span></span></a>
    <a class="ig-card" href="https://www.instagram.com/reel/DYwbmBPuzxO/" target="_blank" rel="noopener" aria-label="tokyosushi.md — Reel Instagram: masă de sărbătoare (Instagram)"><span class="ig-head"><span class="ig-ava"><img src="assets/logo-original.svg" alt="" loading="lazy" width="34" height="34"></span><span class="ig-name">tokyosushi.md<small>Tokyo Sushi · Chișinău</small></span><span class="ig-kind">Reel</span></span><span class="ig-photo"><img src="assets/promo-set-holiday-3-400.svg" alt="Reel Instagram: masă de sărbătoare" loading="lazy" decoding="async" width="400" height="300"><span class="ig-play">▶</span></span><span class="ig-meta"><span class="ig-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span></span><span class="ig-counts">32 ♥ <span>· 2 comentarii</span></span><span class="ig-cap"><b>tokyosushi.md</b> Oaspeții noștri ne aleg pe noi pentru a le diversifica și colora masa de sărbătoare.</span><span class="ig-date">25.05.2026 · Vezi pe Instagram →</span></span></a>
-   <a class="ig-card" href="https://www.instagram.com/p/DYjTMB8soLM/" target="_blank" rel="noopener" aria-label="tokyosushi.md — Postare Instagram: concurs express, noul Set Tokyo Fest (Instagram)"><span class="ig-head"><span class="ig-ava"><img src="assets/logo-original.svg" alt="" loading="lazy" width="34" height="34"></span><span class="ig-name">tokyosushi.md<small>Tokyo Sushi · Chișinău</small></span><span class="ig-kind">Postare</span></span><span class="ig-photo"><img src="assets/prod-set-tokyo-fest-400.svg" alt="Postare Instagram: concurs express cu noul Set Tokyo Fest" loading="lazy" decoding="async" width="400" height="300"></span><span class="ig-meta"><span class="ig-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span></span><span class="ig-counts">244 ♥ <span>· 744 comentarii</span></span><span class="ig-cap"><b>tokyosushi.md</b> Concurs express: noul Set Tokyo Fest — premiem 3 câștigători cu setul gratuit, chiar pentru cina de vineri seară.</span><span class="ig-date">20.05.2026 · Vezi pe Instagram →</span></span></a>
+   <a class="ig-card" href="https://www.instagram.com/p/DYjTMB8soLM/" target="_blank" rel="noopener" aria-label="tokyosushi.md — Postare Instagram: concurs express, noul Set Tokyo Fest (Instagram)"><span class="ig-head"><span class="ig-ava"><img src="assets/logo-original.svg" alt="" loading="lazy" width="34" height="34"></span><span class="ig-name">tokyosushi.md<small>Tokyo Sushi · Chișinău</small></span><span class="ig-kind" data-i18n="igPost">Postare</span></span><span class="ig-photo"><img src="assets/prod-set-tokyo-fest-400.svg" alt="Postare Instagram: concurs express cu noul Set Tokyo Fest" loading="lazy" decoding="async" width="400" height="300"></span><span class="ig-meta"><span class="ig-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span></span><span class="ig-counts">244 ♥ <span>· 744 comentarii</span></span><span class="ig-cap"><b>tokyosushi.md</b> Concurs express: noul Set Tokyo Fest — premiem 3 câștigători cu setul gratuit, chiar pentru cina de vineri seară.</span><span class="ig-date">20.05.2026 · Vezi pe Instagram →</span></span></a>
    <a class="ig-card" href="https://www.instagram.com/reel/DYeC-MRMGgD/" target="_blank" rel="noopener" aria-label="tokyosushi.md — Reel Instagram: prezentarea meniului (Instagram)"><span class="ig-head"><span class="ig-ava"><img src="assets/logo-original.svg" alt="" loading="lazy" width="34" height="34"></span><span class="ig-name">tokyosushi.md<small>Tokyo Sushi · Chișinău</small></span><span class="ig-kind">Reel</span></span><span class="ig-photo"><img src="assets/prod-tokyo-luxury-400.svg" alt="Reel Instagram: prezentarea meniului" loading="lazy" decoding="async" width="400" height="300"><span class="ig-play">▶</span></span><span class="ig-meta"><span class="ig-acts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.8 5.1a5 5 0 0 0-7.1 0L12 5.8l-.7-.7a5 5 0 1 0-7.1 7.1l7.8 7.8 7.8-7.8a5 5 0 0 0 0-7.1z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg><span class="ig-save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span></span><span class="ig-counts">43 ♥ <span>· 1 comentariu</span></span><span class="ig-cap"><b>tokyosushi.md</b> Din meniu, direct pe masă: nigiri cu icre, role cu țipar glazurat și avocado.</span><span class="ig-date">17.05.2026 · Vezi pe Instagram →</span></span></a>
    </div></div>
    <button type="button" class="ig-arrow ig-prev" id="igPrev" aria-label="Înapoi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
    <button type="button" class="ig-arrow ig-next" id="igNext" aria-label="Înainte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
    <div class="ig-dots" id="igDots" role="group" aria-label="Instagram"></div>
   </div>
-  <p style="margin-top:16px"><a class="more-link" href="https://www.instagram.com/tokyosushi.md/" target="_blank" rel="noopener">@tokyosushi.md →</a></p>
  </section>
 
  
@@ -1310,7 +1374,6 @@ footer a{color:var(--gold2);text-decoration:none;padding:2px 0}
   <button type="button" class="map-cancel" id="mapCancel" data-i18n="cancel">Anulează</button>
  </div>
 </div>
-<div class="toast" id="toast"></div>
 
 <script>
 /* Images live as separate files under assets/ (each an SVG wrapping the exact
@@ -1328,7 +1391,7 @@ infoBar:"<span>Deschis zilnic <b>11:00–00:00</b></span><i>✦</i><span>Livrare
 marquee:["Rulouri de autor","Seturi","Poke bowl","Sushi Burger","WOK","Tom Yum","Pizza","Deserturi japoneze","Livrare 11:00–00:00"],
 promoKicker:"Reduceri",promoTitle:"Promoții <em>acum</em>",
 showKicker:"★ Cele mai populare",showTitle:"Preferatele <em>clienților</em>",showSub:"Rulourile și seturile comandate cel mai des.",popKicker:"Din meniu",popTitle:"Recomandările <em>Tokyo Sushi</em>",allMenu:"Tot meniul →",
-catKicker:"Categorii",catTitle:"Alege <em>categoria</em>",tilesTitle:"Meniu",igKicker:"Instagram",igTitle:"De pe <em>Instagram</em>",allCats:"Toate categoriile →",
+catKicker:"Categorii",catTitle:"Alege <em>categoria</em>",tilesTitle:"Meniu",igKicker:"Instagram",igTitle:"De pe <em>Instagram</em>",igPost:"Postare",allCats:"Toate categoriile →",
 dMinT:"Comanda minimă",dMinP:"Comanda minimă la livrare este de 200 lei. Comenzile de la 200 până la 549 lei costă 60 lei livrarea.",
 dMinP2:"Comanda minimă la livrare este de 200 lei. Comenzile de la 200 până la 549 lei costă 60 lei livrarea.",
 dFreeBig:"GRATIS",dFreeT:"De la 550 lei",dFreeP:"Comanda de la suma de 550 lei se livrează gratuit în Chișinău.",
@@ -1379,7 +1442,7 @@ infoBar:"<span>Открыто ежедневно <b>11:00–00:00</b></span><i>�
 marquee:["Авторские роллы","Сеты","Poke bowl","Суши-бургер","ВОК","Том Ям","Пицца","Японские десерты","Доставка 11:00–00:00"],
 promoKicker:"Скидки",promoTitle:"Акции <em>сейчас</em>",
 showKicker:"★ Самые популярные",showTitle:"Любимое у <em>клиентов</em>",showSub:"Роллы и сеты, которые заказывают чаще всего.",popKicker:"Из меню",popTitle:"Рекомендации <em>Tokyo Sushi</em>",allMenu:"Всё меню →",
-catKicker:"Категории",catTitle:"Выберите <em>категорию</em>",tilesTitle:"Меню",igKicker:"Instagram",igTitle:"Из <em>Instagram</em>",allCats:"Все категории →",
+catKicker:"Категории",catTitle:"Выберите <em>категорию</em>",tilesTitle:"Меню",igKicker:"Instagram",igTitle:"Из <em>Instagram</em>",igPost:"Пост",allCats:"Все категории →",
 dMinT:"Минимальный заказ",dMinP:"Минимальный заказ на доставку — 200 лей. Заказы от 200 до 549 лей доставляются за 60 лей.",
 dMinP2:"Минимальный заказ на доставку — 200 лей. Заказы от 200 до 549 лей доставляются за 60 лей.",
 dFreeBig:"БЕСПЛАТНО",dFreeT:"От 550 лей",dFreeP:"Заказ от 550 лей доставляется по Кишинёву бесплатно.",
@@ -1420,7 +1483,7 @@ thanks:"Спасибо!",thanksP:"Так выглядело бы подтвер�
 backMenu:"Вернуться в меню",viewOnSite:"Смотреть на tokyosushi.md ↗",
 modalNote:"Открыто ежедневно 11:00–00:00 · Доставка по Кишинёву, минимальный заказ 200 MDL, бесплатно от 550 MDL.",
 modalFallback:"Полные детали — на странице товара на tokyosushi.md.",
-cartBarFree:"Доставка бесплатная ✓",cartBarNeed:"ещё {x} MDL до бесплатной доставки",cartAlsoAdd:"Можно добавить ещё",addToCart:"+ В корзину",sortBy:"Сортировка"},en:{"title":"Tokyo Sushi Chișinău — 100% Salmon, 100% Delicious","meta":"Sushi with delivery in Chișinău. 211 products: rolls, sets, poke bowls, wok, pizza. Open daily 11:00–00:00. Phone 076 000 220.","navHome":"Home","logoHome":"Tokyo Sushi — Home","navMenu":"Menu","navDelivery":"Delivery","navAbout":"About us","navContacts":"Contacts","navSearch":"Search","navPromo":"Promotions","hours":"Open daily 11:00–00:00","cart":"Basket","heroKicker":"Sushi with delivery in Chișinău","heroTitle":"100% <em>Salmon.</em><br>100% <span class=\"rd\">Delicious.</span>","heroSub":"Traditional Japanese cuisine, brought straight to your home or office. We use only fresh, carefully selected ingredients.","seeMenu":"See the menu ↓","seeMenu2":"See the menu","statProducts":"products in the menu","statSince":"since 2010","statHours":"open daily","statFree":"MDL — free delivery","infoBar":"<span>Open daily <b>11:00–00:00</b></span><i>✦</i><span>Delivery <b>11:00–00:00</b></span><i>✦</i><span><b>FREE delivery from 550 MDL</b></span><i>✦</i><span><a href=\"tel:+37376000220\">☎ 076 000 220</a></span>","marquee":["Signature rolls","Sets","Poke bowl","Sushi Burger","WOK","Tom Yum","Pizza","Japanese desserts","Delivery 11:00–00:00"],"promoKicker":"Discounts","promoTitle":"Promotions <em>now</em>","showKicker":"★ Most popular","showTitle":"Customer <em>favourites</em>","showSub":"The rolls and sets ordered most often.","popKicker":"From the menu","popTitle":"Tokyo Sushi <em>recommendations</em>","allMenu":"Full menu →","catKicker":"Categories","catTitle":"Pick a <em>category</em>","tilesTitle":"Menu","igKicker":"Instagram","igTitle":"From <em>Instagram</em>","allCats":"All categories →","dMinT":"Minimum order","dMinP":"The minimum delivery order is 200 lei. Orders from 200 to 549 lei cost 60 lei for delivery.","dMinP2":"The minimum delivery order is 200 lei. Orders from 200 to 549 lei cost 60 lei for delivery.","dFreeBig":"FREE","dFreeT":"From 550 lei","dFreeP":"Orders of 550 lei or more are delivered free in Chișinău.","dTimeT":"Daily delivery","dTimeP":"We deliver every day, from 11:00 until midnight (00:00). Order online or by phone: 076 000 220.","dMore":"Delivery details →","menuKicker":"The full menu","menuTitle":"211 products, <em>12 categories</em>","searchPh":"Search the whole menu…","searchPh2":"Philadelphia, salmon, лосось, pizza…","searchBtn":"Search","crumbMenu":"← Menu","searchAll":"⌕ Search the whole menu","searchKicker":"Search","searchTitle":"Search the <em>whole menu</em>","hints":["Philadelphia","salmon","pizza","set","poke","shrimp"],"hintsLabel":"Popular:","delKicker":"Delivery & payment","delTitle":"Delivery in <em>Chișinău</em>","step1T":"Choose from the menu","step1P":"Add products to your basket — minimum 200 MDL for delivery, free from 550 MDL.","step2T":"We confirm your order","step2P":"After you place the order, our operator calls you. If we haven't called within 10 minutes, call 076 000 220.","step3T":"Receive & pay","step3P":"Check the contents against the receipt on arrival. Pay online, via MIA/Paynet, or in cash/by card to the courier.","payBig":"Payment","payT":"How to pay","payList":["Online by Visa / Mastercard card","Online via MIA or Paynet","In cash when the courier arrives","By card on delivery (tell the operator)"],"suburbT":"Suburbs & outlying streets — rates","suburbBody":"<ul><li>Durlești, Schinoasa, Bd. Dacia 58-61, Șos. Hîncești 84-255, Șos. Muncești 406—702, Str. Uzinelor 140-249, Str. Ialoveni, Str. Puhoi – 60 lei</li><li>Codru – 80 lei</li><li>Dumbrava, Gratiești, Pruncul – 100 lei</li><li>Stăuceni – 120 lei</li><li>Airport, Bubuieci, Cricova, Ciorescu, Colonița, Dănceni, Ghidighici, Hulboaca, Trușeni, Tohatin, Vatra – 150 lei</li><li>Băcioi, Budești, Cruzești, Cojușna, Ialoveni – 200 lei</li><li>Bardar, Măgdăcești, Mileștii Mici, Nimoreni, Roșcani, Ruseștii Mici, Sîngera, Strașeni, Vadul lui Vodă – 300 lei</li></ul><p><b>Free delivery to the suburbs:</b> from 1300 lei (Durlești, Schinoasa, Codru, Dumbrava, Gratiești, Pruncul and the outlying streets); from 2300 lei (Stăuceni, Cricova, Ciorescu, Colonița, Dănceni, Ghidighici, Hulboaca, Trușeni, Tohatin, Vatra, Băcioi, Budești, Cruzești, Cojușna, Ialoveni, Airport, Bubuieci); from 3500 lei (Bardar, Măgdăcești, Mileștii Mici, Nimoreni, Roșcani, Ruseștii Mici, Sîngera, Strașeni, Vadul lui Vodă).</p><p>For the suburbs, delivery availability is confirmed by the operator depending on courier availability. Delivery time depends on the size of the order, the delivery address and traffic. When you receive your order, check the contents against the receipt and the appearance of the dishes.</p>","howT":"How to order","howBody":"Online at tokyosushi.md — after you place your order, an operator will contact you to confirm. If nobody has called you within 10 minutes, call 076 000 220. Or order directly by phone: <a href=\"tel:+37376000220\" style=\"color:var(--gold2)\">076 000 220</a>.","aboutKicker":"About us","aboutTitle":"The first Japanese chain in Chisinau, <em>since 2010</em>","aboutP1":"<b>Tokyo Sushi</b> is the first chain of Japanese restaurants in Chișinău. We started our activity in the Republic of Moldova in <b>2010</b>, and today our locations are present in every district of the city.","aboutP2":"We are a Moldovan sushi company specialising exclusively in <b>delivery and to-go service</b>, within the Municipality of Chișinău. We bring the flavour of traditional Japanese cuisine straight to your home or office — and you can watch live how the sushi rolls are prepared.","aboutP3":"<b>Quality is the guarantee of our success:</b> sushi and rolls that are always tasty, fresh and juicy, at an affordable price and in a place that's convenient for you. We use only fresh, carefully selected ingredients — fish and rice chosen with great care, a good source of protein, carbohydrates, vitamins and minerals, low in fat. The dishes are prepared by true professionals, who guarantee the quality of the products at all times.","aboutFeats":[["Since 2010","The first Japanese cuisine chain in Chișinău, with locations in every district of the city."],["Delivery & to-go only","Specialising exclusively in delivery and to-go service, in Chișinău and the suburbs."],["Fresh ingredients","Fish and rice chosen with care; watch live how the rolls are prepared in our locations."],["Open daily 11:00–00:00","Delivery 11:00–00:00, free from 550 MDL. Order online or by phone: 076 000 220."]],"contactsKicker":"Contacts","contactsTitle":"Find us <em>here</em>","contactsSub":"Two locations in Chișinău — choose the one closest to you.","loc1":"Location 1","loc2":"Location 2","locLabel":"📍 Two locations in Chișinău:","footEmailLabel":"For any questions, write to:","footAddr1":"Location 1 — Tokyo Sushi, Str. Ion Creanga 5/3","footAddr2":"Location 2 — Tokyo Sushi (WinKel Store), Str. Constantin Vârnav 20","addr1":"Str. Ion Creanga 5/3<br>Chisinau","addr2T":"WinKel Store","addr2":"Str. Constantin Varnav 20<br>Chisinau","prog":"Open daily: 11:00–00:00","openMaps":"Open in Maps","mapsTitle":"Open in…","cancel":"Cancel","yourCart":"Your basket","productsWord":"products","all":"All","sortRec":"Recommended","sortAsc":"Price: low → high","sortDesc":"Price: high → low","sortSale":"Discounts only","add":"+ Add","discount":"Discount","showMore":"Show more","showing":"Showing","of":"of","catSub":"products in this category","emptySearch":"No products found. Try another word — for example “salmon”, “Philadelphia” or “pizza”.","searchCountAll":"All <b>211</b> products.","found":"Found","cartEmpty":"Your basket is empty right now","sugTitle":"Popular — you might like:","cartAlsoAdd":"You may also add","addToCart":"+ Add to basket","removedTitle":"Recently removed — put it back?","putBack":"Put back","cartEmptySub":"Add something tasty from the recommendations below.","minChip":"📦 Minimum order · 200 MDL","freeChip":"🛵 FREE delivery from 550 MDL · Chisinau","drinksTitle":"Drinks — something refreshing:","perPiece":"MDL / pc.","remove":"Remove","subtotal":"Subtotal","deliveryCity":"Delivery in Chișinău","free":"FREE","total":"Total","checkout":"Place the order (demo)","callOrder":"☎ Order by phone: 076 000 220","demoCart":"Redesign demonstration — the order is not sent. For a real order: 076 000 220 or tokyosushi.md","freeDone":"🎉 FREE delivery in Chișinău!","needMin":"Add {x} MDL more to reach the 200 MDL minimum order.","needFree":"Add {x} MDL more and delivery is free.","added":"added to your basket","viewCart":"View basket","thanks":"Thank you!","thanksP":"This is what the confirmation of your <b>{x} MDL</b> order would look like.<br>This is a demonstration — no real order has been placed.<br>For a real order call 076 000 220.","backMenu":"Back to the menu","viewOnSite":"View on tokyosushi.md ↗","modalNote":"Open daily 11:00–00:00 · Delivery in Chișinău, minimum order 200 MDL, free from 550 MDL.","modalFallback":"Full details on the product page at tokyosushi.md.","cartBarFree":"Free delivery ✓","cartBarNeed":"{x} MDL more for free delivery","sortBy":"Sort"}};
+cartBarFree:"Доставка бесплатная ✓",cartBarNeed:"ещё {x} MDL до бесплатной доставки",cartAlsoAdd:"Можно добавить ещё",addToCart:"+ В корзину",sortBy:"Сортировка"},en:{"title":"Tokyo Sushi Chișinău — 100% Salmon, 100% Delicious","meta":"Sushi with delivery in Chișinău. 211 products: rolls, sets, poke bowls, wok, pizza. Open daily 11:00–00:00. Phone 076 000 220.","navHome":"Home","logoHome":"Tokyo Sushi — Home","navMenu":"Menu","navDelivery":"Delivery","navAbout":"About us","navContacts":"Contacts","navSearch":"Search","navPromo":"Promotions","hours":"Open daily 11:00–00:00","cart":"Basket","heroKicker":"Sushi with delivery in Chișinău","heroTitle":"100% <em>Salmon.</em><br>100% <span class=\"rd\">Delicious.</span>","heroSub":"Traditional Japanese cuisine, brought straight to your home or office. We use only fresh, carefully selected ingredients.","seeMenu":"See the menu ↓","seeMenu2":"See the menu","statProducts":"products in the menu","statSince":"since 2010","statHours":"open daily","statFree":"MDL — free delivery","infoBar":"<span>Open daily <b>11:00–00:00</b></span><i>✦</i><span>Delivery <b>11:00–00:00</b></span><i>✦</i><span><b>FREE delivery from 550 MDL</b></span><i>✦</i><span><a href=\"tel:+37376000220\">☎ 076 000 220</a></span>","marquee":["Signature rolls","Sets","Poke bowl","Sushi Burger","WOK","Tom Yum","Pizza","Japanese desserts","Delivery 11:00–00:00"],"promoKicker":"Discounts","promoTitle":"Promotions <em>now</em>","showKicker":"★ Most popular","showTitle":"Customer <em>favourites</em>","showSub":"The rolls and sets ordered most often.","popKicker":"From the menu","popTitle":"Tokyo Sushi <em>recommendations</em>","allMenu":"Full menu →","catKicker":"Categories","catTitle":"Pick a <em>category</em>","tilesTitle":"Menu","igKicker":"Instagram","igTitle":"From <em>Instagram</em>","igPost":"Post","allCats":"All categories →","dMinT":"Minimum order","dMinP":"The minimum delivery order is 200 lei. Orders from 200 to 549 lei cost 60 lei for delivery.","dMinP2":"The minimum delivery order is 200 lei. Orders from 200 to 549 lei cost 60 lei for delivery.","dFreeBig":"FREE","dFreeT":"From 550 lei","dFreeP":"Orders of 550 lei or more are delivered free in Chișinău.","dTimeT":"Daily delivery","dTimeP":"We deliver every day, from 11:00 until midnight (00:00). Order online or by phone: 076 000 220.","dMore":"Delivery details →","menuKicker":"The full menu","menuTitle":"211 products, <em>12 categories</em>","searchPh":"Search the whole menu…","searchPh2":"Philadelphia, salmon, лосось, pizza…","searchBtn":"Search","crumbMenu":"← Menu","searchAll":"⌕ Search the whole menu","searchKicker":"Search","searchTitle":"Search the <em>whole menu</em>","hints":["Philadelphia","salmon","pizza","set","poke","shrimp"],"hintsLabel":"Popular:","delKicker":"Delivery & payment","delTitle":"Delivery in <em>Chișinău</em>","step1T":"Choose from the menu","step1P":"Add products to your basket — minimum 200 MDL for delivery, free from 550 MDL.","step2T":"We confirm your order","step2P":"After you place the order, our operator calls you. If we haven't called within 10 minutes, call 076 000 220.","step3T":"Receive & pay","step3P":"Check the contents against the receipt on arrival. Pay online, via MIA/Paynet, or in cash/by card to the courier.","payBig":"Payment","payT":"How to pay","payList":["Online by Visa / Mastercard card","Online via MIA or Paynet","In cash when the courier arrives","By card on delivery (tell the operator)"],"suburbT":"Suburbs & outlying streets — rates","suburbBody":"<ul><li>Durlești, Schinoasa, Bd. Dacia 58-61, Șos. Hîncești 84-255, Șos. Muncești 406—702, Str. Uzinelor 140-249, Str. Ialoveni, Str. Puhoi – 60 lei</li><li>Codru – 80 lei</li><li>Dumbrava, Gratiești, Pruncul – 100 lei</li><li>Stăuceni – 120 lei</li><li>Airport, Bubuieci, Cricova, Ciorescu, Colonița, Dănceni, Ghidighici, Hulboaca, Trușeni, Tohatin, Vatra – 150 lei</li><li>Băcioi, Budești, Cruzești, Cojușna, Ialoveni – 200 lei</li><li>Bardar, Măgdăcești, Mileștii Mici, Nimoreni, Roșcani, Ruseștii Mici, Sîngera, Strașeni, Vadul lui Vodă – 300 lei</li></ul><p><b>Free delivery to the suburbs:</b> from 1300 lei (Durlești, Schinoasa, Codru, Dumbrava, Gratiești, Pruncul and the outlying streets); from 2300 lei (Stăuceni, Cricova, Ciorescu, Colonița, Dănceni, Ghidighici, Hulboaca, Trușeni, Tohatin, Vatra, Băcioi, Budești, Cruzești, Cojușna, Ialoveni, Airport, Bubuieci); from 3500 lei (Bardar, Măgdăcești, Mileștii Mici, Nimoreni, Roșcani, Ruseștii Mici, Sîngera, Strașeni, Vadul lui Vodă).</p><p>For the suburbs, delivery availability is confirmed by the operator depending on courier availability. Delivery time depends on the size of the order, the delivery address and traffic. When you receive your order, check the contents against the receipt and the appearance of the dishes.</p>","howT":"How to order","howBody":"Online at tokyosushi.md — after you place your order, an operator will contact you to confirm. If nobody has called you within 10 minutes, call 076 000 220. Or order directly by phone: <a href=\"tel:+37376000220\" style=\"color:var(--gold2)\">076 000 220</a>.","aboutKicker":"About us","aboutTitle":"The first Japanese chain in Chisinau, <em>since 2010</em>","aboutP1":"<b>Tokyo Sushi</b> is the first chain of Japanese restaurants in Chișinău. We started our activity in the Republic of Moldova in <b>2010</b>, and today our locations are present in every district of the city.","aboutP2":"We are a Moldovan sushi company specialising exclusively in <b>delivery and to-go service</b>, within the Municipality of Chișinău. We bring the flavour of traditional Japanese cuisine straight to your home or office — and you can watch live how the sushi rolls are prepared.","aboutP3":"<b>Quality is the guarantee of our success:</b> sushi and rolls that are always tasty, fresh and juicy, at an affordable price and in a place that's convenient for you. We use only fresh, carefully selected ingredients — fish and rice chosen with great care, a good source of protein, carbohydrates, vitamins and minerals, low in fat. The dishes are prepared by true professionals, who guarantee the quality of the products at all times.","aboutFeats":[["Since 2010","The first Japanese cuisine chain in Chișinău, with locations in every district of the city."],["Delivery & to-go only","Specialising exclusively in delivery and to-go service, in Chișinău and the suburbs."],["Fresh ingredients","Fish and rice chosen with care; watch live how the rolls are prepared in our locations."],["Open daily 11:00–00:00","Delivery 11:00–00:00, free from 550 MDL. Order online or by phone: 076 000 220."]],"contactsKicker":"Contacts","contactsTitle":"Find us <em>here</em>","contactsSub":"Two locations in Chișinău — choose the one closest to you.","loc1":"Location 1","loc2":"Location 2","locLabel":"📍 Two locations in Chișinău:","footEmailLabel":"For any questions, write to:","footAddr1":"Location 1 — Tokyo Sushi, Str. Ion Creanga 5/3","footAddr2":"Location 2 — Tokyo Sushi (WinKel Store), Str. Constantin Vârnav 20","addr1":"Str. Ion Creanga 5/3<br>Chisinau","addr2T":"WinKel Store","addr2":"Str. Constantin Varnav 20<br>Chisinau","prog":"Open daily: 11:00–00:00","openMaps":"Open in Maps","mapsTitle":"Open in…","cancel":"Cancel","yourCart":"Your basket","productsWord":"products","all":"All","sortRec":"Recommended","sortAsc":"Price: low → high","sortDesc":"Price: high → low","sortSale":"Discounts only","add":"+ Add","discount":"Discount","showMore":"Show more","showing":"Showing","of":"of","catSub":"products in this category","emptySearch":"No products found. Try another word — for example “salmon”, “Philadelphia” or “pizza”.","searchCountAll":"All <b>211</b> products.","found":"Found","cartEmpty":"Your basket is empty right now","sugTitle":"Popular — you might like:","cartAlsoAdd":"You may also add","addToCart":"+ Add to basket","removedTitle":"Recently removed — put it back?","putBack":"Put back","cartEmptySub":"Add something tasty from the recommendations below.","minChip":"📦 Minimum order · 200 MDL","freeChip":"🛵 FREE delivery from 550 MDL · Chisinau","drinksTitle":"Drinks — something refreshing:","perPiece":"MDL / pc.","remove":"Remove","subtotal":"Subtotal","deliveryCity":"Delivery in Chișinău","free":"FREE","total":"Total","checkout":"Place the order (demo)","callOrder":"☎ Order by phone: 076 000 220","demoCart":"Redesign demonstration — the order is not sent. For a real order: 076 000 220 or tokyosushi.md","freeDone":"🎉 FREE delivery in Chișinău!","needMin":"Add {x} MDL more to reach the 200 MDL minimum order.","needFree":"Add {x} MDL more and delivery is free.","added":"added to your basket","viewCart":"View basket","thanks":"Thank you!","thanksP":"This is what the confirmation of your <b>{x} MDL</b> order would look like.<br>This is a demonstration — no real order has been placed.<br>For a real order call 076 000 220.","backMenu":"Back to the menu","viewOnSite":"View on tokyosushi.md ↗","modalNote":"Open daily 11:00–00:00 · Delivery in Chișinău, minimum order 200 MDL, free from 550 MDL.","modalFallback":"Full details on the product page at tokyosushi.md.","cartBarFree":"Free delivery ✓","cartBarNeed":"{x} MDL more for free delivery","sortBy":"Sort"}};
 /* data decode: P=[id,price,regular,cat,sub,img,nameRO,descRO,nameRU,descRU,slugRO,slugRU] */
 var lang=document.documentElement.lang==="ru"?"ru":document.documentElement.lang==="en"?"en":"ro";
 var END={"497":"wasabi","499":"Ginger","501":"soy sauce","681":"energy drink","684":"soft drink","689":"soft drink","696":"soft drink","707":"juice","715":"Japanese dessert.","717":"Japanese dessert.","719":"Japanese dessert.","9731":"With cucumber, with salmon, with eel, with tuna","9734":"Philadelphia Сlassic, Philadelphia cu ton, Philadelphia cu crevete, Philadelphia Light","9737":"Philadelphia classic, Ronin roll, Tempura sake grill, Tempura tori","9738":"Philadelphia Black, Dragonul verde, Philadelphia De Luxe, Philadelphia cu tipar, Dragonul de Luxe","9744":"Philadelphia Сlassic – 2, Philadelphia Green – 2, Ronin roll, Tori Tempura – 2, Philadelphia in susan cu somon grill – 2, California Classic – 2","9747":"Eel, cucumber, sesame, unagi sauce","9754":"Tuna","9763":"Shrimp, tobiko","9765":"Rice, salmon","9766":"Avocado, sesame, unagi sauce","9768":"Cucumber, sesame","9770":"Avocado, cucumber, lettuce, sesame","9791":"Salmon, caviar, avocado, cucumber, cream cheese, sesame","9795":"Eel, avocado, cream cheese, cucumber, unagi sauce, sesame","9797":"Salmon, cucumber, tobiko, cream cheese, eel, sesame, lettuce, unagi sauce","9801":"Snow crab, tobiko, cucumber, avocado, mayonnaise","9803":"Cream cheese, cucumber, avocado, eel, unagi sauce, sesame","9805":"Salmon, caviar, avocado, cream cheese, cucumber","9807":"Cream cheese, salmon, avocado, cucumber, sesame","9809":"Salmon, avocado, cream cheese, cucumber","9811":"Hiyashi Wakame salad","9813":"Hiyashi Wakame gunkan, 2 pcs.","9814":"eel, sauce, 2 pcs.","9816":"shrimp, sauce, 2 pcs.","9818":"Tuna, sauce, 2 pcs.","9820":"salmon, sauce, 2 pcs.","9822":"Caviar gunkan, 2 pcs.","9825":"Eel sushi, 2 pcs.","9829":"Tuna sushi, 2 pcs.","9839":"Salmon sushi, 2 pcs.","9841":"Cream cheese, shrimp, tobiko, lettuce","9852":"Cream cheese, salmon, avocado, tobiko","9858":"Cream cheese, tuna, avocado, tobiko","9863":"Cream cheese, shrimp, avocado, tobiko","9867":"Cream cheese, eel, avocado, tobiko","9871":"Philadelphia Classic, Thailand, Tempura cu crevete, Tori Maki Tidzu","9873":"with cucumber, with avocado, with salmon, with shrimp, with eel, with tuna","9874":"Hiyashi wakame, nut sauce.","9882":"Grilled salmon, spicy sauce, 2 pcs.","9887":"Surimi, spicy sauce, 2 pcs.","9912":"Cucumber, lettuce, cream cheese, salmon, sesame","9914":"Cream cheese, tuna, avocado, cucumber, bonito","9917":"Shrimp, cucumber, avocado, mayonnaise, tobiko","9921":"Salmon, tobiko, cucumber, avocado, mayonnaise","9926":"Cream cheese, shrimp, tobiko caviar, cucumber, avocado, spicy sauce","9928":"Cream cheese, surimi, tobiko caviar, cucumber, avocado, spicy sauce","9938":"Cream cheese, mussels, tobiko caviar, cucumber, avocado, spicy sauce","9940":"Cream cheese, salmon, caviar, cucumber, avocado, spicy sauce","9941":"Cream cheese, tuna, bonito, cucumber, avocado, spicy sauce","9943":"Cream cheese, eel, cucumber, avocado, spicy sauce, sesame","9945":"Cream cheese, flambeed salmon, avocado, cucumber, sesame, unagi sauce","9947":"Cream cheese, salmon, eel, avocado, cucumber, unagi sauce, sesame","9964":"Mussels, spicy sauce, 2 pcs.","9970":"Cheese, surimi, mayonnaise, cucumber, cream cheese, omelette, unagi sauce, sesame","9972":"Cream cheese, surimi, avocado, tobiko","9974":"Cream cheese, mussels, avocado, tobiko","9976":"Cheese, mussels, mayonnaise, cucumber, cream cheese, omelette, unagi sauce, sesame","9978":"Cheese, salmon, mayonnaise, cream cheese, cucumber, omelette, unagi sauce, sesame","9984":"Cheese, tuna, mayonnaise, cream cheese, cucumber, omelette, unagi sauce, sesame","9990":"Cheese, shrimp, mayonnaise, cream cheese, cucumber, omelette, unagi sauce, sesame","9994":"Cheese, eel, mayonnaise, cream cheese, cucumber, omelette, unagi sauce, sesame","9996":"Cream cheese, salmon, shrimp, avocado, cucumber, tobiko","9997":"Cream cheese, avocado, shrimp, unagi sauce, tobiko, mango, sesame","10001":"Surimi, mayonnaise, tobiko","10114":"Salmon, eel, avocado, cream cheese, unagi sauce, sesame","10134":"Shrimp, eel, cream cheese, tobiko, cucumber, rice","10287":"Guarantee deposit: When you pick up your order, an 800 MDL deposit is charged for the use of the serving stand. Returning the stand: The 800 MDL will be refunded in full when you bring the stand back to Str. Ion Creanga 5/3, whole and complete (undamaged). Deadline: The stand must be returned within a maximum of 3 days from the event delivery date. Contents: Sushi with salmon - 3, Sushi with eel - 3, Philadelphia Classic - 2, Philadelphia with eel - 2, Thailand - 2, Tempura with salmon - 1, Tempura with shrimp - 1, Felix with salmon - 2, Felix with shrimp - 2, Philadelphia Black in Masago - 1","15354":"Udon, chicken, omelette, mixed vegetables, soy sauce, unagi, sesame","15357":"Udon, mushrooms, pumpkin, mixed vegetables, sweet chili, sesame","15360":"Udon, salmon, shrimp, mussels, snow crab, mixed vegetables, soy sauce, sesame","15363":"Udon, chicken, mixed vegetables, pumpkin, zucchini, spice sauce, sesame","15369":"Rice, chicken, teriyaki sauce, sesame","15373":"Glass noodles, chicken, shrimp, pineapple, pumpkin, mixed vegetables, Tokyo sauce, sesame","15376":"Soba, shrimp, chicken, mixed vegetables, pumpkin, Tokyo sauce, sesame","15379":"Soba, chicken, mixed vegetables, mushrooms, sweet chili, sesame","15382":"Soba, eel, shrimp, pumpkin, mushrooms, avocado, Tokyo sauce, sesame","18620":"sparkling mineral water","18623":"still water","18629":"wine","18634":"wine","18637":"wine","18896":"Soba, mixed vegetables, zucchini, beef, Tokyo sauce, sesame","18902":"Udon, beef, mixed vegetables, zucchini, Tokyo sauce, sesame","18907":"Soba, shrimp, mussels, mushrooms, zucchini, sweet chili sauce, soy sauce, sesame","19159":"Philadelphia Classic, Roll cu ton, Philadelphia Green, Tempura sake grill – 2, California Classic","19177":"Surimi, avocado, mango, tobiko, spicy sauce","19186":"Grilled salmon, cream cheese, sesame, cucumber, unagi sauce","24587":"Tempura cu somon, Tempura cu creveti, Tempura cu ton, Tempura cu surimi","25409":"Salmon, shrimp, avocado, cucumber, tobiko","25456":"unagi sauce","25464":"nut sauce","25467":"spicy sauce","25774":"Ciuka roll, Yasai, Vegan roll, Roll cu avocado","25783":"Philadelphia de luxe, Philadelphia cu tipar, Thailand, Alaska, California de Luxe","25789":"Tori maki tidzu, Vulcan cu surimi – 4 buc, Vulcan cu ton – 4 buc, Tempura cu crevete – 5 buc, Tempura cu somon – 5 buc, Felix roll cu crevete – 4 buc, Felix roll cu somon – 4 buc","25793":"Philadelphia cu somon si tipar, Philadelphia cu somon si crevete, Philadelphia in susan cu somon grill","30621":"Shrimp, sweet chili sauce","30747":"Philadelphia classic, Philadelphia in susan cu somon grill, Tempura cu creveți","30751":"Philadelphia classic, California classic, Tempura cu ton","30754":"Philadelphia Classic, Tempura sake grill, Roll cu surimi","34871":"Tom Yum broth, cream, chicken, cherry tomatoes, shiitake mushrooms, wakame seaweed, parsley","34877":"Tom Yum broth, cream, shrimp, cherry tomatoes, shiitake mushrooms, wakame seaweed, parsley","34880":"Tom Yum broth, cream, salmon, cherry tomatoes, shiitake mushrooms, wakame seaweed, parsley","35290":"Cream cheese, chicken, cheese, Japanese mayonnaise, sesame, unagi sauce","35344":"Tempura shrimp, squid ink, avocado, cream cheese, sesame, unagi sauce","40665":"Philadelphia Сlassic – 2, Thailand -2, Tempura cu crevetea – 2","40819":"soft drink","40835":"wine","41769":"Rice, cream cheese, shrimp, pineapple, lollo lettuce, cucumber, spicy sauce, toasted cheese, sesame, panko","42151":"Philadelphia Classic, Philadelphia black in masago, Tempura cu creveti","42206":"Philadelphia Classic, Ronin roll","42253":"Cream cheese, cucumber, unagi sauce, sesame","42270":"Squid ink, cream cheese, salmon, avocado, cheese, cucumber, microgreens","42275":"Cream cheese, salmon, avocado, cucumber","42317":"Breaded chicken, cream cheese, masago, maisy sauce, cucumber, panko, caramelized onion","42355":"Grilled salmon, cream cheese, cucumber, unagi sauce, panko","42367":"Philadelphia Classic, Dragonul Verde, Sushi Burger Chicken","43022":"Rice, cream cheese, cucumber, salmon, tuna, spicy sauce, nachos, sesame, toasted cheese, panko","43026":"Rice, squid ink, cream cheese, hiyashi wakame, breaded shrimp, maisy sauce, sesame, toasted cheese, panko","43029":"Rice, nori, avocado, mango, hiyashi wakame, sesame, unagi sauce","43033":"Rice, nori, cucumber, pineapple, bell pepper, lollo lettuce, unagi sauce, sesame","43149":"Rice, cream cheese, masago","43152":"Rice, chuka","44223":"Rice, squid ink, cream cheese, mango, snow crab, spicy sauce, green lettuce, cheddar cheese, caramelized onion","44369":"Tomato sauce, ham, tomatoes, corn, mozzarella","44372":"Cream, mozzarella, salami, cheddar, caramelized onion","44375":"Cream, salmon, spinach, edamame beans, mozzarella, parmesan","44378":"Cream, garlic, mozzarella, bacon, shrimp, parmesan, arugula","44381":"Tomato sauce, salami, pickled cucumbers, corn, red onion, mozzarella","44384":"Tomato sauce, ham, bell pepper, chili, mozzarella, red onion, arugula, olives","44387":"Tomato sauce, salami, tomatoes, mozzarella, spices, arugula","44390":"Cream, bacon, mushrooms, red onion, mozzarella, basil, parmesan","44393":"Tomato sauce, tomatoes, mozzarella, basil","44399":"Cream, mozzarella, feta, Dor Blue, parmesan, spices, basil","44402":"BBQ sauce, bacon, smoked chicken, sausages, mushrooms, mozzarella, arugula","44405":"Cream, boiled chicken, pineapple, mozzarella, basil","44408":"Tomato sauce, chicken, mushrooms, red onion, mozzarella","44411":"Tom Yum sauce, mozzarella, shrimp, chicken, tomatoes, shiitake mushrooms","44448":"BBQ sauce, ham, bacon, smoked chicken, mushrooms, tomatoes, mozzarella, arugula","44452":"Tomato sauce, mozzarella, Napoli salami, parmesan, olives","44454":"Tomato sauce, mozzarella, tuna in oil, red onion","45095":"Pink rice, cream cheese, hiyashi wakame, breaded surimi, maisy sauce, unagi sauce, cheddar cheese, sesame","45445":"Pink rice, tempura shrimp, avocado, salmon, cream cheese","46293":"Mayonnaise, unagi","46302":"Mayonnaise, teriyaki","46305":"Mayonnaise, sweet chili","46742":"Garlic sauce, mozzarella, smoked chicken, ham, pancetta, salami, mushrooms, pickled cucumber, arugula","46745":"Garlic sauce, mozzarella, smoked chicken, pancetta, salami, cherry tomatoes, pickled cucumber","46748":"Tomato sauce, mozzarella, prosciutto crudo, cherry tomatoes, arugula","48953":"Pink rice, cream cheese, avocado, salmon, lollo lettuce, sauce no. 1, sesame, panko","48964":"Rice, cream cheese, breaded chicken, bell pepper, garlic sauce, sesame, panko","48967":"Rice, cream cheese, tempura shrimp, cucumber, maisy sauce, unagi sauce, masago, panko","48970":"Rice, cream cheese, lollo lettuce, tuna, mango, sauce no. 4, caramelized onion, panko","48975":"Rice, cream cheese, shrimp, pineapple, spicy sauce, sesame, panko","48978":"Rice, squid ink, cream cheese, cucumber, surimi, pineapple, garlic sauce, panko","49160":"Glass noodles, mixed vegetables, mushrooms, salmon, shrimp, snow crab, mussels, sweet chili sauce, sesame","49166":"Shrimp, sweet chili sauce","49198":"Lager, filtered, 4.5% alc.","49203":"Lager, filtered, 4.8% alc.","49208":"Feteasca Alba, Muscat, 10.5% alc.","49212":"Muscat, 10% alc.","49215":"Chardonnay, Pinot Blanc, Pinot Noir, 12.5% alc.","50074":"Rice, avocado, mango, hiyashi wakame, nachos, lollo lettuce, unagi sauce","52513":"Tempura mango nuts, Philadelphia grill maki, Philadelphia cu ton, California Сlassic","52678":"Philadelphia Classic, Philadelphia cu țipar, Philadelphia Ebi, Tempura cu creveți","52873":"Cream cheese, shrimp, salmon, pear, nut sauce, masago, nori","52876":"Flambeed salmon, cream cheese, pear, unagi sauce, almond flakes","52879":"Eel, cream cheese, snow crab, pear, unagi sauce, sesame","52885":"Salmon, cream cheese, masago, spicy sauce, peanuts, panko","52888":"Shrimp, pear, nut sauce, toasted cheese, peanuts, panko","52891":"Mango, cream cheese, masago, nut sauce, unagi sauce, peanuts, panko","52895":"Canned wine Viorica, dry, 0.375l","52898":"Canned wine Feteasca Neagra, dry, 0.375l","52902":"Sparkling wine with lychee flavour, low alcohol, dry white, 6.8% alc.","52905":"Sparkling wine with passion fruit flavour, low alcohol, dry white, 6.8% alc.","52910":"Semi-dry sparkling wine, 0.75l","53067":"Burger Philadelphia, Thailand, Philadelphia Juicy","53070":"Philadelphia Classic, Philadelphia Eby, Tempura mango nuts","53254":"Philadelphia Juicy, Thailand, Tempura mango nuts","53994":"Rice, nori, cream cheese, tempura chicken, sesame, unagi sauce, sauce no. 2, caramelized onion","53997":"Rice, nori, cream cheese, tempura shrimp, sesame, unagi sauce, sauce no. 2, masago","54000":"Rice, nori, cream cheese, salmon, sesame, unagi sauce, sauce no. 2, green onion","54037":"Philadelphia juicy, Philadelphia grill maki, Tempura sake grill, Vulcan somon spicy","54462":"Rice, lettuce leaves, shrimp, cherry tomatoes, pineapple, cucumber, ginger, edamame beans, corn, sesame, Greek yogurt, sweet chili sauce","54464":"Rice, lettuce leaves, salmon, cherry tomatoes, avocado, cucumber, ginger, edamame beans, corn, sesame, Greek yogurt, sweet chili sauce","54466":"Rice, lettuce leaves, tuna, cherry tomatoes, mango, cucumber, ginger, edamame beans, corn, sesame, Greek yogurt, sweet chili sauce","54468":"Rice, lettuce leaves, chicken, cherry tomatoes, hiyashi wakame, cucumber, ginger, edamame beans, corn, sesame, Greek yogurt, kimchi sauce","54470":"Rice, lettuce leaves, shrimp, salmon, cherry tomatoes, mango, cucumber, ginger, edamame beans, corn, sesame, Greek yogurt, kimchi sauce","55867":"Rice, cream cheese, tempura shrimp, Dor Blue cheese, pear, masago, cheddar cheese, unagi sauce, sesame","55870":"Pink rice, cream cheese, grilled salmon, lollo lettuce, snow crab, pineapple, spicy sauce, masago","55873":"Rice, cream cheese, shrimp, salmon, mango, eel, caviar, unagi sauce","55876":"Black rice, cream cheese, tempura shrimp, eel, mango, masago, sesame","55879":"Rice, cream cheese, mango, sesame, grilled salmon, cheese, masago, mayonnaise, spicy sauce, unagi sauce, tempura, panko","55882":"Black rice, salmon, tuna, snow crab, mango, avocado, unagi sauce, masago"};
@@ -1481,7 +1544,7 @@ function fillSort(sel){var v=sel.value||"rec";
  sel.innerHTML=[["rec","sortRec"],["asc","sortAsc"],["desc","sortDesc"],["sale","sortSale"]].map(function(o){
   return '<option value="'+o[0]+'">'+t(o[1])+'</option>'}).join("");sel.value=v}
 /* home dynamic */
-var POP=[9809,9801,9997,9795,54037,54464,44387,48953];
+var POP=[9809,9801,9997,9795,54037,54464,44387,48953,9797,9805];
 /* Catalog-only rule (user): suggestions and popular picks may ONLY ever be
    real products from this site's own catalog. byId is built solely from the
    211-product catalog P, so filtering POP through byId drops any id that is
@@ -1494,7 +1557,7 @@ function renderPromo(){
   .sort(function(a,b){return(b.r-b.p)-(a.r-a.p)}).slice(0,PHONE?6:8);
  $("promoGrid").innerHTML=sale.map(function(p){var pct=Math.round((1-p.p/p.r)*100),name=p.n[li()];
   return '<button class="promo" data-open="'+p.id+'">'+imgTag(p,name)+'<span class="badge">−'+pct+'%</span><span class="ov"><h3>'+esc(name)+'</h3><span class="pp"><s>'+fmt(p.r)+' MDL</s>'+fmt(p.p)+' MDL</span></span></button>'}).join("");}
-function renderPop(){$("popGrid").innerHTML=POP.filter(function(id){return !!byId[id]}).slice(0,PHONE?6:8).map(function(id){return cardHtml(byId[id])}).join("")}
+function renderPop(){$("popGrid").innerHTML=POP.filter(function(id){return !!byId[id]}).slice(0,innerWidth>=1700?10:innerWidth>=900?8:6).map(function(id){return cardHtml(byId[id])}).join("")}
 function renderHome(){renderHomeTop();renderPromo();renderPop();renderTiles($("homeTiles"))}
 function tileHtml(c,i){var subs=(subList[i]||[]).map(function(s){return SUBS[s][li()]}).join(" · ");
  return '<a class="tile" href="#/meniu/'+c[0]+'"><img loading="lazy" decoding="async" fetchpriority="low" width="640" height="480" src="'+imgUrl(c[3]+"-400")+'" srcset="'+imgUrl(c[3]+"-400")+' 400w, '+imgUrl(c[3])+' 640w" sizes="(max-width:720px) 128px,(max-width:1020px) 30vw,320px" alt="'+esc(catName(c))+'">'
@@ -1602,19 +1665,24 @@ function renderCart(){
   cart={};renderCartBar();document.querySelectorAll("[data-act]").forEach(function(el){refreshActions(+el.dataset.act)});
   $("cartFoot").innerHTML='<button class="checkout" id="again">'+t("backMenu")+'</button>';
   $("again").onclick=function(){closeCart();location.hash="#/meniu"};};}
-function toast(msg){var el=$("toast");
- el.innerHTML="<span>"+esc(msg)+'</span><button id="toastCart">'+t("viewCart")+"</button>";
- el.classList.add("on");$("toastCart").onclick=function(){el.classList.remove("on");openCart()};
- clearTimeout(el._h);el._h=setTimeout(function(){el.classList.remove("on")},2600)}
 function setQty(id,q){var old=cart[id]||0;
  if(q<=0){delete cart[id];
   if(old>0){removedList=removedList.filter(function(r){return r.id!==id});removedList.unshift({id:id,q:old});removedList=removedList.slice(0,3)}}
  else{cart[id]=q;removedList=removedList.filter(function(r){return r.id!==id})}
  refreshActions(id);renderCartBar();if($("drawer").classList.contains("on"))renderCart()}
 function restoreItem(id){var r=null;removedList.forEach(function(x){if(x.id===id)r=x});setQty(id,r?r.q:1)}
-function addToCart(id){setQty(id,(cart[id]||0)+1);toast("✓ "+byId[id].n[li()]+" — "+t("added"))}
-function openCart(){renderCart();$("drawer").classList.add("on");$("scrim").classList.add("on");document.body.style.overflow="hidden"}
-function closeCart(){$("drawer").classList.remove("on");if(!$("modal").classList.contains("on")){$("scrim").classList.remove("on");document.body.style.overflow=""}}
+function addToCart(id){setQty(id,(cart[id]||0)+1)}
+/* scroll lock: a Set of the overlays currently open. The first one freezes
+   the page behind (body.locked + top:-scrollY); the last close restores the
+   exact scroll position. Per-overlay keys keep stacked overlays correct:
+   closing one never unlocks while another is still open. */
+var _ovl=new Set(),_ovlY=0;
+function lockScroll(k){if(_ovl.has(k))return;_ovl.add(k);if(_ovl.size>1)return;
+ _ovlY=window.scrollY||0;var b=document.body;b.style.top=(-_ovlY)+"px";b.classList.add("locked")}
+function unlockScroll(k){if(!_ovl.delete(k))return;if(_ovl.size)return;
+ var b=document.body;b.classList.remove("locked");b.style.top="";window.scrollTo(0,_ovlY)}
+function openCart(){renderCart();$("drawer").classList.add("on");$("scrim").classList.add("on");lockScroll("cart")}
+function closeCart(){$("drawer").classList.remove("on");if(!$("modal").classList.contains("on")){$("scrim").classList.remove("on")}unlockScroll("cart")}
 /* modal */
 function openModal(id){var p=byId[id];if(!p)return;var pct=p.r?Math.round((1-p.p/p.r)*100):0,name=p.n[li()];
  var url="https://tokyosushi.md/"+(lang==="ru"?"ru/":"")+"produs/"+p.slug[lang==="ru"?1:0]+"/";
@@ -1627,9 +1695,9 @@ function openModal(id){var p=byId[id];if(!p)return;var pct=p.r?Math.round((1-p.p
  +'<div class="mrow"><span data-act="'+p.id+'">'+actionHtml(p)+'</span>'
  +'<a href="'+url+'" target="_blank" rel="noopener" style="color:var(--gold2);font-weight:700;font-size:14px;padding:12px 4px">'+t("viewOnSite")+'</a></div>'
  +'<p style="color:var(--mut);font-size:13px;line-height:1.6;margin-top:18px">'+t("modalNote")+'</p></div>';
- $("modal").classList.add("on");$("scrim").classList.add("on");document.body.style.overflow="hidden";
+ $("modal").classList.add("on");$("scrim").classList.add("on");lockScroll("modal");
  $("mClose").onclick=closeModal;}
-function closeModal(){$("modal").classList.remove("on");if(!$("drawer").classList.contains("on")){$("scrim").classList.remove("on");document.body.style.overflow=""}}
+function closeModal(){$("modal").classList.remove("on");if(!$("drawer").classList.contains("on")){$("scrim").classList.remove("on")}unlockScroll("modal")}
 /* address -> Google Maps / Apple Maps chooser (footer + contacts), ported from the preview */
 var MAPQ={1:"Tokyo Sushi, Str. Ion Creanga 5/3, Chișinău, Moldova",2:"Tokyo Sushi, Magazin WinKel, Str. Constantin Vârnav 20, Chișinău, Moldova"};
 var mapReturnFocus=null;
@@ -1637,10 +1705,10 @@ function openMapSheet(n,btn){var q=encodeURIComponent(MAPQ[n]);
  $("mapGoogle").href="https://www.google.com/maps/search/?api=1&query="+q;
  $("mapApple").href="https://maps.apple.com/?q="+q;
  $("mapSheetAddr").textContent=t(n===1?"footAddr1":"footAddr2");
- mapReturnFocus=btn||null;$("mapSheet").hidden=false;document.body.style.overflow="hidden";
+ mapReturnFocus=btn||null;$("mapSheet").hidden=false;lockScroll("map");
  $("mapGoogle").focus();}
 function closeMapSheet(){if($("mapSheet").hidden)return;$("mapSheet").hidden=true;
- if(!$("drawer").classList.contains("on")&&!$("modal").classList.contains("on"))document.body.style.overflow="";
+ unlockScroll("map");
  if(mapReturnFocus)mapReturnFocus.focus();}
 $("mapClose").onclick=closeMapSheet;$("mapCancel").onclick=closeMapSheet;
 $("mapGoogle").addEventListener("click",closeMapSheet);$("mapApple").addEventListener("click",closeMapSheet);
@@ -1676,8 +1744,16 @@ function applyLang(defer){heavyGen++;
  renderCartBar();if($("drawer").classList.contains("on"))renderCart();
  closeModal();}
 function setLang(l){if(l===lang)return;lang=l;applyLang()}
+/* the dark hero photo is only downloaded in dark mode: its srcset sits
+   in data-srcset and is armed here (first load in dark, or the moment
+   the visitor toggles to dark). In light mode the hero is the light
+   CSS background instead — previously BOTH were downloaded (~50KB
+   wasted on every light-mode visit). */
+function heroImgOn(){var hb=$("heroBg");if(hb&&!hb.getAttribute("srcset")&&hb.dataset.srcset)hb.setAttribute("srcset",hb.dataset.srcset)}
 function applyTheme(th){document.documentElement.dataset.theme=th;
- $("themeColor").content=th==="dark"?"#0b0908":"#e9e2d4";}
+ $("themeColor").content=th==="dark"?"#0b0908":"#e9e2d4";
+ if(th==="dark")heroImgOn();}
+if(document.documentElement.dataset.theme==="dark")heroImgOn();
 $("langRo").onclick=function(){setLang("ro")};
 $("langRu").onclick=function(){setLang("ru")};
 $("langEn").onclick=function(){setLang("en")};
@@ -1775,7 +1851,7 @@ route();
 /* home favourites panel: crossfade carousel over the most popular products
    (presentation ported from the approved preview; same local products/order) */
 (function(){var card=$("favCard");if(!card)return;
- var ids=[9809,54037,54464,48953,15354,44387],items=ids.map(function(id){return byId[id]}).filter(Boolean);if(items.length<2)return;
+ var ids=[9809,54464,54037,48953,44387,9997],items=ids.map(function(id){return byId[id]}).filter(Boolean);if(items.length<2)return;
  var img=$("favImg"),nameEl=$("favName"),priceEl=$("favPrice"),chip=card.querySelector(".hs-chip"),tag=card.querySelector(".hs-tag"),addBtn=$("favAdd"),openBtn=$("favOpen"),dotsBox=$("favDots"),cur=0,anim=false,timer=0,visible=true;
  var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
  var dots=items.map(function(p,i){var d=document.createElement("button");d.type="button";d.setAttribute("aria-label",String(i+1));d.addEventListener("click",function(ev){ev.stopPropagation();go(i)});dotsBox.appendChild(d);return d});
@@ -1793,7 +1869,7 @@ route();
   setTimeout(function(){cur=n;render();chip.style.opacity=""},190);
   setTimeout(function(){if(cl.parentNode)cl.remove();anim=false},620);}
  function stop(){if(timer){clearInterval(timer);timer=0}}
- function start(){stop();if(reduced||!visible||document.hidden)return;timer=setInterval(function(){go(cur+1)},4500)}
+ function start(){stop();if(reduced||!visible||document.hidden)return;timer=setInterval(function(){go(cur+1)},3000)}
  function interact(){stop();setTimeout(start,9000)}
  $("favPrev").addEventListener("click",function(){go(cur-1);interact()});
  $("favNext").addEventListener("click",function(){go(cur+1);interact()});
@@ -1809,64 +1885,57 @@ route();
  card.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){go(cur-1);interact()}else if(e.key==="ArrowRight"){go(cur+1);interact()}});
  render();start();
 })();
-/* Instagram carousel: same glide pattern as the hero showcase — transform
-   only, drag follows the finger 1:1, no scroll listeners, no auto-advance.
-   Pages = cards - visible + 1; dots rebuild when the breakpoint changes. */
+/* Instagram carousel: NATIVE horizontal scrolling with scroll-snap
+   (user: swiping left/right was jerky). The old version dragged a
+   transformed track from pointer events, so every frame went through
+   JS. Now the browser's own compositor scrolls the strip: momentum
+   and snap are native and it glides like a real app. JS only keeps
+   the dots / arrows / tabindex in sync from the scroll position
+   (rAF-throttled) and scrolls on arrow, dot and keyboard input.
+   Pages = cards - visible + 1, same as before. */
 (function(){var car=document.getElementById("igCar");if(!car)return;
  var track=document.getElementById("igTrack");
  var view=car.querySelector(".ig-view");
  var cards=[].slice.call(track.querySelectorAll(".ig-card"));
  var dotsWrap=document.getElementById("igDots");
- if(cards.length<2||!dotsWrap)return;
- var idx=0;
+ if(cards.length<2||!dotsWrap||!view)return;
+ var idx=0,ticking=false;
  function visible(){return window.matchMedia("(max-width:640px)").matches?1:(window.matchMedia("(max-width:1020px)").matches?2:3)}
  function pages(){return cards.length-visible()+1}
- function maxOff(){return Math.max(0,track.scrollWidth-view.clientWidth)}
- function offset(){return Math.min(cards[idx].offsetLeft,maxOff())}
+ function maxOff(){return Math.max(0,view.scrollWidth-view.clientWidth)}
+ function offsetFor(i){return Math.min(cards[i].offsetLeft,maxOff())}
  function buildDots(){dotsWrap.innerHTML="";
   for(var i=0;i<pages();i++){var b=document.createElement("button");
    b.type="button";b.dataset.slide=i;b.setAttribute("aria-label","Instagram "+(i+1));
    if(i===idx)b.className="on";
    b.addEventListener("click",function(){show(+this.dataset.slide)});
    dotsWrap.appendChild(b)}}
- function show(i){idx=Math.max(0,Math.min(i,pages()-1));
-  track.style.transform="translate3d("+(-offset())+"px,0,0)";
-  var v=visible();
+ function sync(){var v=visible();
   cards.forEach(function(a,k){var on=k>=idx&&k<idx+v;
    if(on)a.removeAttribute("tabindex");else a.setAttribute("tabindex","-1")});
   [].slice.call(dotsWrap.children).forEach(function(d,k){d.classList.toggle("on",k===idx)});
   if(prev)prev.classList.toggle("off",idx===0);
   if(next)next.classList.toggle("off",idx>=pages()-1);}
+ function show(i){idx=Math.max(0,Math.min(i,pages()-1));sync();
+  view.scrollTo({left:offsetFor(idx),behavior:"smooth"});}
+ function fromScroll(){var sl=view.scrollLeft,best=0,bd=1e9;
+  for(var i=0;i<pages();i++){var d=Math.abs(offsetFor(i)-sl);if(d<bd){bd=d;best=i}}
+  if(best!==idx){idx=best;sync()}}
+ view.addEventListener("scroll",function(){if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){ticking=false;fromScroll()});},{passive:true});
  var prev=document.getElementById("igPrev"),next=document.getElementById("igNext");
  if(prev)prev.addEventListener("click",function(){show(idx-1)});
  if(next)next.addEventListener("click",function(){show(idx+1)});
  car.addEventListener("keydown",function(e){
   if(e.key==="ArrowLeft")show(idx-1);else if(e.key==="ArrowRight")show(idx+1)});
- var dragX=0,dragY=0,dragging=false,moved=0,base=0;
- car.addEventListener("pointerdown",function(e){if(e.target.closest("button"))return;
-  dragX=e.clientX;dragY=e.clientY;dragging=true;moved=0;base=offset();
-  try{car.setPointerCapture(e.pointerId)}catch(err){}});
- car.addEventListener("pointermove",function(e){if(!dragging)return;
-  var dx=e.clientX-dragX,dy=e.clientY-dragY;
-  if(Math.abs(dx)<Math.abs(dy)&&Math.abs(dx)<10)return;
-  moved=dx;car.classList.add("dragging");
-  track.style.transform="translate3d("+(-base+dx)+"px,0,0)";});
- function endDrag(){if(!dragging)return;dragging=false;car.classList.remove("dragging");
-  if(Math.abs(moved)>42)show(idx+(moved<0?1:-1));else show(idx);
-  if(Math.abs(moved)>8){var suppress=function(ev){ev.preventDefault();ev.stopPropagation()};
-   car.addEventListener("click",suppress,{capture:true,once:true});
-   setTimeout(function(){car.removeEventListener("click",suppress,true)},350);}
-  moved=0;}
- car.addEventListener("pointerup",endDrag);
- car.addEventListener("pointercancel",endDrag);
  var lastVis=visible();
  window.addEventListener("resize",function(){var v=visible();
-  if(v!==lastVis){lastVis=v;buildDots()}
-  show(idx);});
- buildDots();show(0);
+  if(v!==lastVis){lastVis=v;idx=Math.min(idx,pages()-1);buildDots()}
+  view.scrollLeft=offsetFor(idx);sync();});
+ buildDots();sync();
 })();
 
-/* marquee: pause its (desktop-only, transform) animation while off-screen,
+/* marquee: pause its transform animation while off-screen,
    so it never competes with scrolling for the compositor */
 (function(){var mq=document.getElementById("marquee");if(!mq)return;
  if(!("IntersectionObserver" in window))return;
