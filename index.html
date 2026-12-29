@@ -374,16 +374,21 @@ header.top .hbtns{margin-left:auto}
  
  
  .stats div b.hours-b{font-size:22px}
- /* infobar on phones: one centred line per fact, label + value INLINE.
-   The old 2-column grid put the value on its own block line, so the RU
-   free-delivery line wrapped ("БЕСПЛАТНО от 550" / "MDL") and crowded
-   the hours cell; the user wants "FREE delivery from 550 MDL" on ONE
-   row. Every span is nowrap and each full line is ~200px at 15.5px —
-   fits with room to spare at 320px wide and up. */
-.infobar{display:grid;grid-template-columns:1fr;gap:7px;padding:14px}.infobar i{display:none}.infobar span{white-space:nowrap}.infobar b{display:inline;font-size:15.5px;margin-left:5px}
+ .infobar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 12px;padding:14px 12px;font-size:14px;border-radius:20px;align-items:start}
+ .infobar i{display:none}.infobar span{white-space:normal;line-height:1.4;min-width:0}
+ .infobar b{display:block;white-space:nowrap;font-size:15px;line-height:1.35}
+ /* the free-delivery item takes the FULL row: label + phrase sit together on
+    ONE line ('FREE delivery from 550 MDL' / 'БЕСПЛАТНО от 550 MDL' never
+    wraps, and nothing can overlap it); the phone number gets its own row */
+ .infobar span:nth-of-type(3){grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:7px;white-space:nowrap}
+ .infobar span:nth-of-type(3) b{display:inline;white-space:nowrap}
+ .infobar span:nth-of-type(4){grid-column:1/-1}
  /* re-enable ONLY the hero showcase glide after the phone animation kill-switch */
  
  
+}
+@media(max-height:560px) and (max-width:720px){
+ .infobar{padding:10px;font-size:13px}
 }
 @media(max-width:380px){
  
@@ -416,6 +421,8 @@ header.top .hbtns{margin-left:auto}
  
  .cta .btn{padding:14px 20px}
  .tabbar a,.tabbar button{font-size:10px}
+ .infobar{font-size:12.5px}
+ .infobar b{font-size:13.5px}
 }
 @media(min-width:1600px){
  header.top{max-width:1440px;margin-left:auto;margin-right:auto}
@@ -1056,7 +1063,10 @@ nav.main a.nav-promo:hover,nav.main a.nav-promo.on{color:var(--red);text-decorat
  .hs-add{padding:0 13px;font-size:12.5px;min-height:42px}
  .hs-arrow{width:38px;height:38px;min-height:38px}
  .hs-tag{font-size:10.5px;padding:6px 9px}
- .infobar{font-size:12.5px}.infobar b{font-size:13.5px}
+ .infobar{font-size:13px;padding:12px 10px;gap:10px 8px}
+ .infobar b{font-size:14px;white-space:nowrap}
+ .infobar span:nth-of-type(3){font-size:12.5px}
+ .infobar span:nth-of-type(3) b{font-size:13.5px}
 }
 .foot-in{display:grid;grid-template-rows:none;grid-template-columns:auto minmax(180px,1fr) minmax(260px,1.3fr) minmax(290px,1fr);grid-template-areas:"logo main contact addr";align-items:center;column-gap:clamp(40px,4vw,72px);row-gap:12px;width:100%;margin-inline:auto}
 .foot-in>*{min-width:0}
